@@ -9,6 +9,7 @@ namespace CheckApps.Pages
         public ArchivePage()
         {
             InitializeComponent();
+            BindingContext = new CheckApps.PageModels.ArchivePageModel();
         }
     }
 }

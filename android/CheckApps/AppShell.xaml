@@ -16,6 +16,12 @@
          Route="arhiv"
          ContentTemplate="{DataTemplate pages:ArchivePage}" />
         </Tab>
+
+        <Tab Title="Настройки" >
+            <ShellContent
+             Route="settings"
+             ContentTemplate="{DataTemplate pages:ArchivePage}" />
+        </Tab>
         <!-- Позже здесь можно добавить новые вкладки -->
     </TabBar>
 

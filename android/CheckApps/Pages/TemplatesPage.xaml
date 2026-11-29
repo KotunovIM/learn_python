@@ -16,6 +16,8 @@
         <Label Grid.Row="0"
                Text="ШАБЛОНЫ"
                FontSize="24"
+               FontAttributes="Bold"
+               TextColor="{x:Static Colors.Blue}"
                HorizontalOptions="Center" />
 
         <!-- 2. Лента шаблонов -->

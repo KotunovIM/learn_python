@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:models="clr-namespace:CheckApps.Models"
+    x:Class="CheckApps.Controls.ArchiveView"
+	x:DataType="models:ArchiveRow">
+    <VerticalStackLayout  Spacing="4" Padding="8">
+        <!-- Название -->
+        <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="SeaGreen"  FontSize="14" />
+        <VerticalStackLayout Spacing="2"
+							 BindableLayout.ItemsSource="{Binding Items}">
+            <Label Text="{Binding Name}" TextColor="Black" FontSize="11" />
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>    
