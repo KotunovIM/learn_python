@@ -1,0 +1,219 @@
+Последовательность создания страницы архива в .NET MAUI (MVVM)
+Ниже — рекомендуемый порядок создания файлов, от «простого к сложному», чтобы каждый следующий шаг опирался на уже готовый предыдущий. Это не жёсткое правило, но такой порядок минимизирует переделки и ошибки компиляции.
+
+Шаг 1. Models → ArchiveItem.cs и ArchiveRow.cs
+Почему первыми: это самые простые классы без зависимостей. Всё остальное (ViewModel, View, Control) будет на них ссылаться, поэтому они должны существовать раньше.
+
+csharp
+// Models/ArchiveItem.cs
+namespace CheckApps.Models;
+
+public class ArchiveItem
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public DateTime CreatedDate { get; set; }
+    public string Status { get; set; } = string.Empty;
+}
+csharp
+// Models/ArchiveRow.cs
+namespace CheckApps.Models;
+
+public class ArchiveRow
+{
+    public ArchiveItem Item { get; set; } = new();
+    public bool IsSelected { get; set; }
+    public string DisplayDate => Item.CreatedDate.ToString("dd.MM.yyyy");
+}
+✅ На этом этапе проект компилируется, моделей достаточно для дальнейшей работы.
+
+Шаг 2. PageModels → ArchivePageModel.cs
+Почему вторым: ViewModel зависит от моделей (Шаг 1), но ещё не зависит от View. Можно сразу написать логику и даже покрыть её unit-тестами, не создавая UI.
+
+csharp
+// PageModels/ArchivePageModel.cs
+using System.Collections.ObjectModel;
+using System.Windows.Input;
+using CheckApps.Models;
+
+namespace CheckApps.PageModels;
+
+public class ArchivePageModel : BaseViewModel  // ваш базовый класс с INotifyPropertyChanged
+{
+    private readonly IArchiveService _archiveService;
+
+    public ObservableCollection<ArchiveRow> Rows { get; } = new();
+
+    private bool _isBusy;
+    public bool IsBusy
+    {
+        get => _isBusy;
+        set => SetProperty(ref _isBusy, value);
+    }
+
+    public ICommand LoadCommand { get; }
+    public ICommand RefreshCommand { get; }
+    public ICommand SelectRowCommand { get; }
+
+    public ArchivePageModel(IArchiveService archiveService)
+    {
+        _archiveService = archiveService;
+        LoadCommand = new Command(async () => await LoadAsync());
+        RefreshCommand = new Command(async () => await RefreshAsync());
+        SelectRowCommand = new Command<ArchiveRow>(row => row.IsSelected = !row.IsSelected);
+    }
+
+    private async Task LoadAsync()
+    {
+        if (IsBusy) return;
+        IsBusy = true;
+        try
+        {
+            var items = await _archiveService.GetArchiveAsync();
+            Rows.Clear();
+            foreach (var item in items)
+                Rows.Add(new ArchiveRow { Item = item });
+        }
+        finally { IsBusy = false; }
+    }
+
+    private Task RefreshAsync() => LoadAsync();
+}
+✅ Теперь у вас есть «мозг» страницы, который знает про ArchiveItem/ArchiveRow, но ещё не знает, как они выглядят.
+
+Шаг 3. Controls → ArchiveView.xaml + ArchiveView.xaml.cs
+Почему третьим: это переиспользуемый UserControl (ContentView), который отображает данные. Он зависит от моделей (Шаг 1), но не должен напрямую зависеть от ArchivePageModel — данные он получает через BindableProperty. Так его можно использовать в любой странице.
+
+3.1. ArchiveView.xaml
+xml
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:CheckApps.Models"
+             x:Class="CheckApps.Controls.ArchiveView"
+             x:Name="Root">
+    <CollectionView ItemsSource="{Binding Rows, Source={x:Reference Root}}"
+                    SelectionMode="None">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:ArchiveRow">
+                <Grid Padding="8" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Item.Title}" FontAttributes="Bold" />
+                        <Label Text="{Binding DisplayDate}" FontSize="12" />
+                    </VerticalStackLayout>
+                    <CheckBox Grid.Column="1" IsChecked="{Binding IsSelected}" />
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentView>
+3.2. ArchiveView.xaml.cs — BindableProperty для передачи данных
+csharp
+// Controls/ArchiveView.xaml.cs
+using System.Collections;
+using CheckApps.Models;
+
+namespace CheckApps.Controls;
+
+public partial class ArchiveView : ContentView
+{
+    public static readonly BindableProperty RowsProperty =
+        BindableProperty.Create(
+            nameof(Rows),
+            typeof(IEnumerable),
+            typeof(ArchiveView),
+            defaultValue: null);
+
+    public IEnumerable? Rows
+    {
+        get => (IEnumerable?)GetValue(RowsProperty);
+        set => SetValue(RowsProperty, value);
+    }
+
+    public ArchiveView()
+    {
+        InitializeComponent();
+    }
+}
+✅ Теперь у вас есть самостоятельный визуальный компонент, который можно проверить отдельно (например, временно подставить тестовые данные).
+
+Шаг 4. Pages → ArchivePage.xaml + ArchivePage.xaml.cs
+Почему последним: страница — это «клей», который связывает ViewModel (Шаг 2) и UserControl (Шаг 3). Она зависит от всего, что создано раньше, поэтому логично создавать её в конце.
+
+4.1. ArchivePage.xaml
+xml
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:CheckApps.PageModels"
+             xmlns:controls="clr-namespace:CheckApps.Controls"
+             x:Class="CheckApps.Pages.ArchivePage"
+             x:DataType="pageModels:ArchivePageModel"
+             Title="Архив">
+
+    <Grid RowDefinitions="Auto,*">
+        <Button Grid.Row="0"
+                Text="Обновить"
+                Command="{Binding RefreshCommand}"
+                IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+
+        <controls:ArchiveView Grid.Row="1"
+                              Rows="{Binding Rows}" />
+
+        <ActivityIndicator Grid.RowSpan="2"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>
+4.2. ArchivePage.xaml.cs — только привязка ViewModel
+csharp
+// Pages/ArchivePage.xaml.cs
+using CheckApps.PageModels;
+
+namespace CheckApps.Pages;
+
+public partial class ArchivePage : ContentPage
+{
+    public ArchivePage(ArchivePageModel vm)
+    {
+        InitializeComponent();
+        BindingContext = vm;
+    }
+}
+✅ Страница готова: code-behind минимален, вся логика — в ViewModel.
+
+Шаг 5. Регистрация в DI (MauiProgram.cs)
+Почему в конце: регистрировать имеет смысл только существующие типы.
+
+csharp
+// MauiProgram.cs
+builder.Services.AddSingleton<IArchiveService, ArchiveService>();
+builder.Services.AddTransient<ArchivePageModel>();
+builder.Services.AddTransient<ArchivePage>();
+И маршрут в Shell (если используете Shell):
+
+csharp
+// AppShell.xaml.cs
+Routing.RegisterRoute(nameof(ArchivePage), typeof(ArchivePage));
+📊 Итоговая схема зависимостей
+text
+ArchiveItem.cs ─┐
+                ├─► ArchivePageModel.cs ─┐
+ArchiveRow.cs  ─┘                         │
+                                          ├─► ArchivePage.xaml(.cs)
+ArchiveView.xaml(.cs) ────────────────────┘
+        ▲
+        └── зависит только от Models (через BindableProperty)
+Правило, которое стоит запомнить:
+
+Models не зависят ни от чего.
+
+PageModels зависят только от Models и сервисов.
+
+Controls зависят только от Models.
+
+Pages зависят от PageModels и Controls.
+
+Такая последовательность (Models → PageModels → Controls → Pages → DI) даёт чистую архитектуру MVVM, где каждый слой знает только о слоях «ниже» и не возникает циклических зависимостей.

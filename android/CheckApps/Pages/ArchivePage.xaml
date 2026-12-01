@@ -1,5 +1,98 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
+<!-- 
+    Этот файл располагается в папке Pages
+    xmlns -  Это пространство имен по умолчанию. Оно указывает, 
+        что теги без префикса (например, сам ContentPage) относятся к встроенным 
+        классам пользовательского интерфейса .NET MAUI (таким как ContentPage, Label, Button и т.д.) 
+
+    xmlns:x - Это пространство имен языка XAML, обозначаемое префиксом x. 
+        Оно используется для служебных атрибутов, которые являются внутренними 
+        для самого языка XAML (например, x:Class, x:DataType), а не для элементов 
+        управления интерфейсом.
+    
+    x:Class - Указывает, что данный XAML-файл определяет (или является частью) 
+        класс с именем ArchivePage в пространстве имен CheckApps.Pages. 
+        Имя класса в XAML должно совпадать с именем класса в связанном файле .xaml.cs
+    
+    xmlns:pageModels - Создает ПРЕФИКС pageModels, который указывает на пространство 
+        имен CheckApps.PageModels в вашей сборке. Это позволяет использовать типы из 
+        этого пространства имен (например, ArchivePageModel)
+
+    xmlns:models - Аналогично, создает префикс models для пространства имен CheckApps.Models
+
+    xmlns:controls - Создает префикс controls для пространства имен CheckApps.Controls, 
+        позволяя использовать в XAML ваши собственные пользовательские элементы управления.
+    x:DataType - ключевой атрибут для скомпилированных привязок (Compiled Bindings). 
+        Указывает, что все выражения привязки ({Binding ...}) внутри этой страницы 
+        (и её дочерних элементов, если они не переопределяют тип) будут привязаны 
+        к объекту типа ArchivePageModel. Это позволяет компилятору проверить правильность 
+        имен свойств на этапе сборки (что предотвращает ошибки во время выполнения) и генерирует 
+        более производительный код по сравнению с классическими привязками.
+        Для создания страницы 
+        создаем структуру папок:
+            Models       -> ArchiveRow.cs и ArchiveItem.cs 
+            PageModels   -> ArchivePageModel.cs
+            Controls     -> ArchiveView.xaml и ArchiveView.xaml.cs
+            Pages        -> ArhivePage.xaml и ArhivePage.xaml.cs
+
+
+
+            
+            Pages        -> Настоящий файл и xaml.cs
+                                InitializeComponent();
+                                 и
+                                BindingContext = new CheckApps.PageModels.ArchivePageModel();
+    
+            PageModels   -> ArchivePageModelModel.cs 
+                Предоставляет данные для привязки ({Binding ...}) в XAML.
+                Содержит команды (ICommand), которые вызываются из UI (нажатия кнопок, pull-to-refresh и т.д.).
+                Взаимодействует с сервисами (API, база данных, файлы), чтобы получить/сохранить данные.
+                Ключевая идея: View не знает, откуда берутся данные, а ViewModel не знает, как они отображаются. Это позволяет тестировать логику без UI и менять интерфейс, не трогая логику.
+                  public ObservableCollection<ArchiveRow> Archives { get; } = new()
+                 {
+                 new ArchiveRow
+                 {
+                     Name = "Пожарная безопасность",
+                     AccentColor = Colors.OrangeRed
+                 }, {},{}
+                }
+            Models       -> ArchiveRow.cs и ArchiveItem.cs 
+                         ArchiveRow.cs Задаю Name,..., List<ArchiveItem> или ObservableCollection<ArchiveItem>
+                           набор колонок, которые нужно показать в ArchiveView (например, для DataGrid-подобного отображения).
+                         ArchiveItem.cs - модель одной записи то то, что вы будете привязывать к элементам списка (CollectionView.ItemTemplate), 
+                           передавать в ArchiveView через свойство и т.д. По сути — «сырые» данные одной записи
+    
+            Controls - Файлы ArchiveView.xaml и ArchiveView.xaml.cs представляют собой пользовательский элемент
+                       управления (Custom Control), основанный на ContentView, целью которого является инкапсуляция 
+                       многократно используемого фрагмента пользовательского интерфейса для повторного использования 
+                       в нескольких местах, например на странице ArchivePage
+                       ArchiveView.xaml - структура отображения на странице элементов
+                       ArchiveView.xaml.cs - только InitializeComponent()
+
+    Последовательность создания:
+    Шаг 1. Models → ArchiveItem.cs и ArchiveRow.cs
+    Шаг 2. PageModels → ArchivePageModel.cs
+    Шаг 3. Controls → ArchiveView.xaml + ArchiveView.xaml.cs
+    Шаг 4. Pages → ArchivePage.xaml + ArchivePage.xaml.cs
+    Шаг 5. Регистрация в DI (MauiProgram.cs)
+    
+    Итоговая схема зависимостей
+
+    ArchiveItem.cs ─┐
+                    ├─► ArchivePageModel.cs  ─┐
+    ArchiveRow.cs  ─┘                         │
+                                              ├─► ArchivePage.xaml(.cs)
+    ArchiveView.xaml(.cs) ────────────────────┘
+            ▲
+            └── зависит только от Models (через BindableProperty)
+    Правило, которое стоит запомнить:
+    - Models не зависят ни от чего.
+    - PageModels зависят только от Models и сервисов.
+    - Controls зависят только от Models.
+    - Pages зависят от PageModels и Controls.
+    - Такая последовательность (Models → PageModels → Controls → Pages → DI) даёт чистую архитектуру MVVM, где каждый слой знает только о слоях «ниже» и не возникает циклических зависимостей.
+    -->
+    <ContentPage
     x:Class="CheckApps.Pages.ArchivePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"

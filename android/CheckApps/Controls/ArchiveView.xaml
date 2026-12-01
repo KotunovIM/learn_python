@@ -2,12 +2,25 @@
 <ContentView
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+
 	xmlns:models="clr-namespace:CheckApps.Models"
     x:Class="CheckApps.Controls.ArchiveView"
 	x:DataType="models:ArchiveRow">
+    <!-- xmlns:models -  В папке Models - структура для binding
+         x:Class        - имя класса см. ArchiveRow.xaml и ArchiveRow.cs
+         ArchiveRow.задает структуру  данных: Name, ...., Items -  
+         x:DataType     - тип данных класс ArchiveRow
+         Items CheckApps.Models.ArhiveRow.Items ObservableCollection<ArchiveItem> или List<ArchiveItem>
+         ArchiveItem - тип CheckApps.Models.ArchiveItem.cs - public string Text { get; set; } = "";
+        
+         Заполняю данные для отображения в CheckApps.PageModels.ArchivePageModel
+      -->
     <VerticalStackLayout  Spacing="4" Padding="8">
         <!-- Название -->
-        <Label Text="{Binding Name}" FontAttributes="Bold" TextColor="SeaGreen"  FontSize="14" />
+        <Label Text="{Binding Name}" 
+               FontAttributes="Bold" 
+               TextColor="SeaGreen"  
+               FontSize="14" />
         <VerticalStackLayout Spacing="2"
 							 BindableLayout.ItemsSource="{Binding Items}">
             <Label Text="{Binding Name}" TextColor="Black" FontSize="11" />
