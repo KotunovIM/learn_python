@@ -30,6 +30,40 @@ public class ArchiveRow
 Шаг 2. PageModels → ArchivePageModel.cs
 Почему вторым: ViewModel зависит от моделей (Шаг 1), но ещё не зависит от View. Можно сразу написать логику и даже покрыть её unit-тестами, не создавая UI.
 
+
+Установите пакет NuGet (самый важный шаг)
+
+В Visual Studio:
+
+В обозревателе решений щёлкните правой кнопкой мыши по проекту MAUI (не по решению).
+
+Выберите Управление пакетами NuGet.
+
+Перейдите на вкладку Обзор, найдите CommunityToolkit.Mvvm.
+
+Установите последнюю стабильную версию (например, 8.x).
+
+Или выполните в командной строке в каталоге проекта:
+
+bash
+dotnet add package CommunityToolkit.Mvvm
+2. Очистите и пересоберите проект
+
+создайте ViewModel/BaseViewModel.cs 
+
+using CommunityToolkit.Mvvm.ComponentModel;
+
+public partial class BaseViewModel : ObservableObject
+{
+    // Общие свойства, команды и т.д.
+}
+
+
+
+
+
+
+
 csharp
 // PageModels/ArchivePageModel.cs
 using System.Collections.ObjectModel;

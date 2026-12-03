@@ -16,14 +16,15 @@
          Заполняю данные для отображения в CheckApps.PageModels.ArchivePageModel
       -->
     <VerticalStackLayout  Spacing="4" Padding="8">
-        <!-- Название -->
+        <!-- Название  ← Name из ShablonColumn (заголовок строки)-->
         <Label Text="{Binding Name}" 
                FontAttributes="Bold" 
                TextColor="SeaGreen"  
                FontSize="14" />
-        <VerticalStackLayout Spacing="2"
-							 BindableLayout.ItemsSource="{Binding Items}">
+        
+        <VerticalStackLayout Spacing="2" BindableLayout.ItemsSource="{Binding Items}">
             <Label Text="{Binding Name}" TextColor="Black" FontSize="11" />
         </VerticalStackLayout>
+        
     </VerticalStackLayout>
 </ContentView>    
