@@ -9,6 +9,30 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <!-- Глобальная иконка с цветом по теме -->
+            <FontImageSource x:Key="IconHome"
+                             FontFamily="FluentIcons"
+                             Glyph="&#xf481;"
+                             Size="24"
+                             Color="{AppThemeBinding Light=Black, Dark=Red}" />
+            
+            <FontImageSource x:Key="IconMeta"
+                             FontFamily="FluentIcons"
+                             Glyph="&#xf481;"
+                             Size="24"
+                             Color="{AppThemeBinding Light=Black, Dark=Red}" />
+
+            <FontImageSource x:Key="IconLight"
+                 FontFamily="FluentIcons"
+                 Glyph="&#xee4d;"
+                 Size="24"
+                 Color="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <FontImageSource x:Key="IconDark"
+                 FontFamily="FluentIcons"
+                 Glyph="&#xf87e;"
+                 Size="24"
+                 Color="{AppThemeBinding Light=Black, Dark=White}" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
