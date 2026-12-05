@@ -18,7 +18,7 @@
             
             <FontImageSource x:Key="IconMeta"
                              FontFamily="FluentIcons"
-                             Glyph="&#xf481;"
+                             Glyph="&#xF6AA;"
                              Size="24"
                              Color="{AppThemeBinding Light=Black, Dark=Red}" />
 
