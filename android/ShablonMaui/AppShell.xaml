@@ -4,7 +4,8 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:ShablonMaui"
-    Title="ShablonMaui">
+    Title="ShablonMaui"
+    xmlns:pages="clr-namespace:ShablonMaui.Pages">
     
     <!-- https://fluenticons.co/segoe-fluent-icons/ -->
     <ShellContent
@@ -16,7 +17,7 @@
 
     <ShellContent
         Title="Shablons"
-        ContentTemplate="{DataTemplate local:MainPage}"
+        ContentTemplate="{DataTemplate pages:ShablonMauiShablons}"
         Icon="{StaticResource IconMeta}"
         Route="shablons"
         SemanticProperties.Description="Manage Meta"
@@ -48,6 +49,15 @@
         Route="manage"
         SemanticProperties.Description="Manage Meta"
         SemanticProperties.Hint="Navigate to manage meta">      
+    </ShellContent>
+
+    <ShellContent
+        Title="About"
+        ContentTemplate="{DataTemplate pages:About}"
+        Icon="{StaticResource IconAboutMe}"
+        Route="About"
+        SemanticProperties.Description="About"
+        SemanticProperties.Hint="About">
     </ShellContent>
 
     <Shell.FlyoutFooter>

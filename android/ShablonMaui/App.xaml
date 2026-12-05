@@ -33,6 +33,12 @@
                  Glyph="&#xf87e;"
                  Size="24"
                  Color="{AppThemeBinding Light=Black, Dark=White}" />
+            
+            <FontImageSource x:Key="IconAboutMe"
+                 FontFamily="FluentIcons"
+                 Glyph="&#xf5be;"
+                 Size="24"
+                 Color="{AppThemeBinding Light=Black, Dark=White}" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

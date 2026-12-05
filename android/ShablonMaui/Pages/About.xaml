@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShablonMaui.Pages.About"
+             Title="О программе">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <!-- Логотип приложения -->
+            <Image Source="dotnet_logo.png"
+                   WidthRequest="96" HeightRequest="96"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center" />
+
+            <!-- Название -->
+            <Label Text="ShablonMaui"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Версия -->
+            <Label x:Name="VersionLabel"
+                   Text="Версия 1.0.0"
+                   FontSize="14"
+                   TextColor="{AppThemeBinding Light=Black, Dark=Red}"
+                   HorizontalOptions="Center" />
+            <!-- -->
+            <BoxView HeightRequest="1"
+                     Color="{AppThemeBinding Light=Blue, Dark=Red}" />
+            
+            <!-- Описание -->
+            <Label Text="Учебный проект на .NET MAUI. Демонстрирует навигацию через Shell, переключение темы и использование иконочного шрифта Fluent System Icons."
+                   FontSize="14"
+                   LineHeight="1.4" />
+
+            <!-- Информационные строки -->
+            <VerticalStackLayout Spacing="12">
+
+                <Grid ColumnDefinitions="24,*" ColumnSpacing="12">
+                    <Image Grid.Column="0" WidthRequest="24" HeightRequest="24">
+                        <Image.Source>
+                            <FontImageSource FontFamily="FluentIcons"
+                                             Glyph="&#xf5be;"
+                                             Size="24"
+                                             Color="{AppThemeBinding Light=Black, Dark=White}" />
+                        </Image.Source>
+                    </Image>
+                    <Label Grid.Column="1" Text="Автор: Ваше Имя" VerticalOptions="Center" />
+                </Grid>
+
+                <Grid ColumnDefinitions="24,*" ColumnSpacing="12">
+                    <Image Grid.Column="0" WidthRequest="24" HeightRequest="24">
+                        <Image.Source>
+                            <FontImageSource FontFamily="FluentIcons"
+                                             Glyph="&#xe713;"
+                                             Size="24"
+                                             Color="{AppThemeBinding Light=Black, Dark=White}" />
+                        </Image.Source>
+                    </Image>
+                    <Label Grid.Column="1" Text="Платформа: .NET MAUI" VerticalOptions="Center" />
+                </Grid>
+
+                <Grid ColumnDefinitions="24,*" ColumnSpacing="12">
+                    <Image Grid.Column="0" WidthRequest="24" HeightRequest="24">
+                        <Image.Source>
+                            <FontImageSource FontFamily="FluentIcons"
+                                             Glyph="&#xf481;"
+                                             Size="24"
+                                             Color="{AppThemeBinding Light=Black, Dark=White}" />
+                        </Image.Source>
+                    </Image>
+                    <Label Grid.Column="1" Text="Иконки: Fluent System Icons" VerticalOptions="Center" />
+                </Grid>
+
+            </VerticalStackLayout>
+            
+            <BoxView HeightRequest="1"
+                     Color="{AppThemeBinding Light=Green, Dark=White}" />
+
+            <!-- Кнопка "Назад" -->
+            <Button Text="Назад"
+                    Clicked="OnBackClicked"
+                    HorizontalOptions="Center"
+                    WidthRequest="160" />
+             
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
