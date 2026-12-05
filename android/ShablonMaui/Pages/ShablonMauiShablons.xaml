@@ -2,13 +2,16 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ShablonMaui.Pages.ShablonMauiShablons"
-             Title="ShablonMauiShablons">
+          
+             Title="Шаблоны действий">
   <VerticalStackLayout>
-            
-            <Border Stroke="Gray"
+
+        <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2A2A}" 
+            Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#3A3A3A}"
             StrokeThickness="1"
             StrokeShape="RoundRectangle 10"
             Padding="16"
+            Margin="16,8,0,8"
             HorizontalOptions="Start">
 
             <!-- Ваш пользовательский контрол или обычная разметка -->
