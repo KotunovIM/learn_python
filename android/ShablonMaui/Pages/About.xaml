@@ -6,27 +6,41 @@
     <ScrollView>
         <VerticalStackLayout Padding="24" Spacing="20">
 
-            <!-- Логотип приложения -->
-            <Image Source="dotnet_logo.png"
-                   WidthRequest="96" HeightRequest="96"
-                   Aspect="AspectFit"
-                   HorizontalOptions="Center" />
+        <!-- Логотип приложения 
+        <Image Source="dotnet_logo.png"
+                WidthRequest="96" HeightRequest="96"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+-->
+         <Border Stroke="Gray"
+          StrokeThickness="1"
+          StrokeShape="RoundRectangle 10"
+          Padding="16"
+          HorizontalOptions="Center">
 
-            <!-- Название -->
-            <Label Text="ShablonMaui"
-                   FontSize="26"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center" />
+                <!-- Ваш пользовательский контрол или обычная разметка -->
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                  <!-- Название -->
+                    <Label Text="ShablonMaui"
+                     FontSize="26"
+                     FontAttributes="Bold"
+                     HorizontalOptions="Center" />
 
-            <!-- Версия -->
-            <Label x:Name="VersionLabel"
-                   Text="Версия 1.0.0"
-                   FontSize="14"
-                   TextColor="{AppThemeBinding Light=Black, Dark=Red}"
-                   HorizontalOptions="Center" />
+                    <!-- Версия -->
+                    <Label x:Name="VersionLabel"
+                 Text="Версия 1.0.0"
+                 FontSize="14"
+                 TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                 HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+            </Border>
+
+
+
             <!-- -->
             <BoxView HeightRequest="1"
-                     Color="{AppThemeBinding Light=Blue, Dark=Red}" />
+                     Color="{AppThemeBinding Light=Black, Dark=White}" />
             
             <!-- Описание -->
             <Label Text="Учебный проект на .NET MAUI. Демонстрирует навигацию через Shell, переключение темы и использование иконочного шрифта Fluent System Icons."
@@ -45,7 +59,7 @@
                                              Color="{AppThemeBinding Light=Black, Dark=White}" />
                         </Image.Source>
                     </Image>
-                    <Label Grid.Column="1" Text="Автор: Ваше Имя" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Автор: Игорь Котунов" VerticalOptions="Center" />
                 </Grid>
 
                 <Grid ColumnDefinitions="24,*" ColumnSpacing="12">

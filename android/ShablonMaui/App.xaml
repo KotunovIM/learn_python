@@ -39,6 +39,11 @@
                  Glyph="&#xf5be;"
                  Size="24"
                  Color="{AppThemeBinding Light=Black, Dark=White}" />
+            
+            <Style x:Key="ShimmerCustomViewStyle" TargetType="BoxView">
+                <Setter Property="BackgroundColor" Value="#E0E0E0" />
+                <!-- или Gray, или другой цвет-заглушка -->
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
