@@ -1,0 +1,38 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ShablonMaui"
+             x:Class="ShablonMaui.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <!-- Глобальная иконка с цветом по теме -->
+            <FontImageSource x:Key="IconHome"
+                             FontFamily="FluentIcons"
+                             Glyph="&#xf481;"
+                             Size="24"
+                             Color="{AppThemeBinding Light=Black, Dark=Red}" />
+            
+            <FontImageSource x:Key="IconMeta"
+                             FontFamily="FluentIcons"
+                             Glyph="&#xf481;"
+                             Size="24"
+                             Color="{AppThemeBinding Light=Black, Dark=Red}" />
+
+            <FontImageSource x:Key="IconLight"
+                 FontFamily="FluentIcons"
+                 Glyph="&#xee4d;"
+                 Size="24"
+                 Color="{AppThemeBinding Light=Black, Dark=White}" />
+
+            <FontImageSource x:Key="IconDark"
+                 FontFamily="FluentIcons"
+                 Glyph="&#xf87e;"
+                 Size="24"
+                 Color="{AppThemeBinding Light=Black, Dark=White}" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

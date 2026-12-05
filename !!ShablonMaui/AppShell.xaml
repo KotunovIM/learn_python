@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ShablonMaui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ShablonMaui"
+    Title="ShablonMaui">
+    
+    <!-- https://fluenticons.co/segoe-fluent-icons/ -->
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage"
+        Icon="{StaticResource IconHome}">
+    </ShellContent>
+
+    <ShellContent
+        Title="Shablons"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Icon="{StaticResource IconMeta}"
+        Route="shablons"
+        SemanticProperties.Description="Manage Meta"
+        SemanticProperties.Hint="Navigate to manage meta">
+    </ShellContent>
+
+    <ShellContent
+        Title="Archives"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Icon="{StaticResource IconMeta}"
+        Route="archives"
+        SemanticProperties.Description="Manage Meta"
+        SemanticProperties.Hint="Navigate to manage meta">
+    </ShellContent>
+
+    <ShellContent
+        Title="Jobs"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Icon="{StaticResource IconMeta}"
+        Route="jobs"
+        SemanticProperties.Description="Manage Meta"
+        SemanticProperties.Hint="Navigate to manage meta">
+    </ShellContent>
+
+    <ShellContent
+        Title="Manage Meta"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Icon="{StaticResource IconMeta}"
+        Route="manage"
+        SemanticProperties.Description="Manage Meta"
+        SemanticProperties.Hint="Navigate to manage meta">      
+    </ShellContent>
+
+    <Shell.FlyoutFooter>
+        <Grid Padding="15" ColumnDefinitions="40,40" ColumnSpacing="10"
+          HorizontalOptions="Center" VerticalOptions="Center">
+
+            <ImageButton x:Name="LightButton" Grid.Column="0"
+                     Source="{StaticResource IconLight}"
+                     Clicked="OnLightThemeClicked"
+                     WidthRequest="40" HeightRequest="40" />
+
+            <ImageButton x:Name="DarkButton" Grid.Column="1"
+                     Source="{StaticResource IconDark}"
+                     Clicked="OnDarkThemeClicked"
+                     WidthRequest="40" HeightRequest="40" />
+        </Grid>
+    </Shell.FlyoutFooter>
+
+</Shell>
