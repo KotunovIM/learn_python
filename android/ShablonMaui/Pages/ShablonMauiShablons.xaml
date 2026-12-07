@@ -15,7 +15,7 @@
     <Grid RowDefinitions="Auto,*" RowSpacing="8">
 
         <!-- ===== ВЕРХ: горизонтальный ряд ===== -->
-        <Label Grid.Row="0" Text="Популярные" FontAttributes="Bold"
+        <Label Grid.Row="0" Text="Шаблоны" FontAttributes="Bold"
                FontSize="16" Margin="16,12,16,0" />
 
         <!-- Высота задаётся явно, иначе горизонтальный CollectionView
@@ -34,11 +34,15 @@
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 10"
                             Padding="16"
-                            Margin="16,8,0,8"
-                            WidthRequest="220">
+                            Margin="8,4,0,4"
+                            HeightRequest="90"
+                            WidthRequest="90">
                         <VerticalStackLayout Spacing="8">
-                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="18" />
-                            <Label Text="{Binding Age, StringFormat='Возраст: {0}'}" FontSize="14" />
+                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="14"                
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             HorizontalTextAlignment="Center"
+                             VerticalTextAlignment="Center"/>
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>
@@ -46,7 +50,7 @@
         </CollectionView>
 
         <!-- ===== НИЗ: вертикальный список ===== -->
-        <Label Grid.Row="1" Text="Все шаблоны" FontAttributes="Bold"
+        <Label Grid.Row="1" Text="Действия" FontAttributes="Bold"
                FontSize="16" Margin="16,12,16,0" />
 
         <CollectionView Grid.Row="1"
