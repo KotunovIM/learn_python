@@ -3,7 +3,7 @@
 public class ShablonItem
 {
     public string Name { get; set; } = "";
-    public Color AccentColor { get; set; } = Colors.Gray;
-    public List<ShablonColumn> Items { get; set; } = new();
+    public int Age { get; set; } = 0;
+    //public List<ShablonColumn> Items { get; set; } = new();
 
 }
