@@ -37,6 +37,11 @@
                             Margin="8,4,0,4"
                             HeightRequest="90"
                             WidthRequest="90">
+                        
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBorderTapped" />
+                        </Border.GestureRecognizers>
+                        
                         <VerticalStackLayout Spacing="8">
                             <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="14"                
                              HorizontalOptions="Center"
@@ -54,7 +59,7 @@
                FontSize="16" Margin="16,12,16,0" />
 
         <CollectionView Grid.Row="1"
-                        ItemsSource="{Binding Shablons}"
+                        ItemsSource="{Binding Shablons1}"
                         Margin="0,40,0,0">
             <!-- ItemsLayout можно не задавать: по умолчанию вертикальный -->
             <CollectionView.ItemTemplate>
