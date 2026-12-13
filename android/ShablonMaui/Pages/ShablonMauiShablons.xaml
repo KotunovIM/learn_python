@@ -39,7 +39,9 @@
                             WidthRequest="90">
                         
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnBorderTapped" />
+                           <!-- <TapGestureRecognizer Tapped="OnBorderTapped" /> -->
+                            <TapGestureRecognizer Tapped="OnBorderTapped"
+                                          CommandParameter="{Binding .}" />
                         </Border.GestureRecognizers>
                         
                         <VerticalStackLayout Spacing="8">

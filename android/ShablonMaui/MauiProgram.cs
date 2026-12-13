@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using ShablonMaui.Services;
 
 namespace ShablonMaui
 {
@@ -16,8 +17,11 @@ namespace ShablonMaui
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            // ✅ Регистрация сервисов — здесь, до builder.Build()
+            builder.Services.AddSingleton<ShablonDatabase>();
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();

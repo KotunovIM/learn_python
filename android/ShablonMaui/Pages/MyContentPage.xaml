@@ -1,0 +1,22 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShablonMaui.MyContentPage">
+    <VerticalStackLayout Padding="20" Spacing="10">
+        <Label x:Name="NameLabel" FontSize="18" />
+        <Label x:Name="AgeLabel" />
+        <Button Text="Закрыть" Clicked="OnCloseClicked" />
+    </VerticalStackLayout>
+</ContentPage>
+
+<!--
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="ShablonMaui.MyPopup">
+    <VerticalStackLayout Padding="20" Spacing="10">
+        <Label x:Name="NameLabel" FontSize="18" />
+        <Label x:Name="AgeLabel" />
+        <Button Text="Закрыть" Clicked="OnCloseClicked" />
+    </VerticalStackLayout>
+</toolkit:Popup> 
+    -->
