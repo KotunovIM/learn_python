@@ -79,6 +79,9 @@
 	  <Compile Update="Pages\MyContentPage.xaml.cs">
 	    <DependentUpon>MyContentPage.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Pages\ShablonAddContent.xaml.cs">
+	    <DependentUpon>ShablonAddContent.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -86,6 +89,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\MyContentPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\ShablonAddContent.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Pages\ShablonMauiShablons.xaml">

@@ -21,4 +21,11 @@ public partial class ShablonMauiShablons : ContentPage
         //};
         //Application.Current?.OpenWindow(newWindow);
     }
+
+    private async void OnAddClicked(object sender, EventArgs e)
+    {
+        // например, переход на страницу добавления
+        // await Navigation.PushAsync(new AddShablonPage());
+    }
+
 }

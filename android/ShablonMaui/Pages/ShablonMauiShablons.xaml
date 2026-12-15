@@ -10,77 +10,92 @@
     <ContentPage.BindingContext>
         <vm1:ShablonPageModel />
     </ContentPage.BindingContext>
+    <Grid>
+        <!-- Grid с двумя строками: верх — фиксированная высота, низ — остальное -->
+        <Grid RowDefinitions="Auto,*" RowSpacing="8">
 
-    <!-- Grid с двумя строками: верх — фиксированная высота, низ — остальное -->
-    <Grid RowDefinitions="Auto,*" RowSpacing="8">
+            <!-- ===== ВЕРХ: горизонтальный ряд ===== -->
+            <Label Grid.Row="0" Text="Шаблоны" FontAttributes="Bold"
+                   FontSize="16" Margin="16,12,16,0" />
 
-        <!-- ===== ВЕРХ: горизонтальный ряд ===== -->
-        <Label Grid.Row="0" Text="Шаблоны" FontAttributes="Bold"
-               FontSize="16" Margin="16,12,16,0" />
-
-        <!-- Высота задаётся явно, иначе горизонтальный CollectionView
-             в Grid со звёздочной строкой может «съесть» всё место -->
-        <CollectionView Grid.Row="0"
-                        ItemsSource="{Binding Shablons}"
-                        HeightRequest="140"
-                        Margin="0,40,0,0">
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="8" />
-            </CollectionView.ItemsLayout>
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="vm:ShablonItem">
-                    <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2A2A}"
-                            Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#3A3A3A}"
-                            StrokeThickness="1"
-                            StrokeShape="RoundRectangle 10"
-                            Padding="16"
-                            Margin="8,4,0,4"
-                            HeightRequest="90"
-                            WidthRequest="90">
+            <!-- Высота задаётся явно, иначе горизонтальный CollectionView
+                 в Grid со звёздочной строкой может «съесть» всё место -->
+            <CollectionView Grid.Row="0"
+                            ItemsSource="{Binding Shablons}"
+                            HeightRequest="140"
+                            Margin="0,40,0,0">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ShablonItem">
+                        <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2A2A}"
+                                Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#3A3A3A}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="16"
+                                Margin="8,4,0,4"
+                                HeightRequest="90"
+                                WidthRequest="90">
                         
-                        <Border.GestureRecognizers>
-                           <!-- <TapGestureRecognizer Tapped="OnBorderTapped" /> -->
-                            <TapGestureRecognizer Tapped="OnBorderTapped"
-                                          CommandParameter="{Binding .}" />
-                        </Border.GestureRecognizers>
+                            <Border.GestureRecognizers>
+                               <!-- <TapGestureRecognizer Tapped="OnBorderTapped" /> -->
+                                <TapGestureRecognizer Tapped="OnBorderTapped"
+                                              CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
                         
-                        <VerticalStackLayout Spacing="8">
-                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="14"                
-                             HorizontalOptions="Center"
-                             VerticalOptions="Center"
-                             HorizontalTextAlignment="Center"
-                             VerticalTextAlignment="Center"/>
-                        </VerticalStackLayout>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="14"                
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 HorizontalTextAlignment="Center"
+                                 VerticalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
-        <!-- ===== НИЗ: вертикальный список ===== -->
-        <Label Grid.Row="1" Text="Действия" FontAttributes="Bold"
-               FontSize="16" Margin="16,12,16,0" />
+            <!-- ===== НИЗ: вертикальный список ===== -->
+            <Label Grid.Row="1" Text="Действия" FontAttributes="Bold"
+                   FontSize="16" Margin="16,12,16,0" />
 
-        <CollectionView Grid.Row="1"
-                        ItemsSource="{Binding Shablons1}"
-                        Margin="0,40,0,0">
-            <!-- ItemsLayout можно не задавать: по умолчанию вертикальный -->
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="vm:ShablonItem">
-                    <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2A2A}"
-                            Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#3A3A3A}"
-                            StrokeThickness="1"
-                            StrokeShape="RoundRectangle 10"
-                            Padding="16"
-                            Margin="16,8,0,8"
-                            HorizontalOptions="Fill">
-                        <VerticalStackLayout Spacing="8">
-                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="18" />
-                            <Label Text="{Binding Age, StringFormat='Возраст: {0}'}" FontSize="14" />
-                        </VerticalStackLayout>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding Shablons1}"
+                            Margin="0,40,0,0">
+                <!-- ItemsLayout можно не задавать: по умолчанию вертикальный -->
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ShablonItem">
+                        <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2A2A}"
+                                Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#3A3A3A}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="16"
+                                Margin="16,8,0,8"
+                                HorizontalOptions="Fill">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="18" />
+                                <Label Text="{Binding Age, StringFormat='Возраст: {0}'}" FontSize="14" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
+        </Grid>
+        <!-- Плавающая кнопка -->
+        <Button Text="+"
+            FontSize="28"
+            FontAttributes="Bold"
+            TextColor="White"
+            BackgroundColor="#007AFF"
+            WidthRequest="56"
+            HeightRequest="56"
+            CornerRadius="28"
+            Padding="0"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            Margin="0,0,20,20"
+            Clicked="OnAddClicked" />
     </Grid>
 </ContentPage>

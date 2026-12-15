@@ -1,11 +1,49 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ShablonMaui.MyContentPage">
-    <VerticalStackLayout Padding="20" Spacing="10">
-        <Label x:Name="NameLabel" FontSize="18" />
-        <Label x:Name="AgeLabel" />
-        <Button Text="Закрыть" Clicked="OnCloseClicked" />
-    </VerticalStackLayout>
+             x:Class="ShablonMaui.MyContentPage"
+             Title="Shablon"
+             >
+    <Grid>
+       
+            <ScrollView>
+                <VerticalStackLayout Padding="20" Spacing="10">
+                    <Label x:Name="NameLabel" FontSize="18" />
+                    <Label x:Name="AgeLabel" />
+                        <!--Button Text="Закрыть?" Clicked="OnCloseClicked" /-->
+                </VerticalStackLayout>
+            </ScrollView>
+
+
+        <!-- Контейнер плавающих кнопок -->
+        <HorizontalStackLayout
+        HorizontalOptions="End"
+        VerticalOptions="End"
+        Spacing="16"
+        Margin="0,0,20,20">
+
+            <Button Text="−"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="White"
+                BackgroundColor="#FF3B30"
+                WidthRequest="56"
+                HeightRequest="56"
+                CornerRadius="28"
+                Clicked="OnRemoveClicked" />
+
+            <Button Text="+"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="White"
+                BackgroundColor="#007AFF"
+                WidthRequest="56"
+                HeightRequest="56"
+                CornerRadius="28"
+                Clicked="OnAddClicked" />
+        </HorizontalStackLayout>
+    </Grid>
+    
+    
 </ContentPage>
 
 <!--

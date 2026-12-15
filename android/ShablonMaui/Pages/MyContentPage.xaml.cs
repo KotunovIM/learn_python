@@ -14,6 +14,16 @@ public partial class MyContentPage : ContentPage
 
     }
 
+    private async void OnRemoveClicked(object sender, EventArgs e)
+    {
+        // например, переход на страницу добавления
+        // await Navigation.PushAsync(new AddShablonPage());
+    }
+    private async void OnAddClicked(object sender, EventArgs e)
+    {
+        // например, переход на страницу добавления
+        // await Navigation.PushAsync(new AddShablonPage());
+    }
     private async void OnCloseClicked(object sender, EventArgs e)
     {
         // Закрыть модальную страницу

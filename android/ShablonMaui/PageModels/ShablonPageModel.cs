@@ -1,5 +1,6 @@
 ﻿using ShablonMaui.Models;
 using System.Collections.ObjectModel;
+using System.Windows.Input;
 
 namespace ShablonMaui.PageModels;
 
@@ -17,4 +18,10 @@ public class ShablonPageModel
         new ShablonItem { Name = "Monday",   Age = 25 },
         new ShablonItem { Name = "Thuthday", Age = 41 }
     };
+    public ICommand AddCommand { get; }
+
+    public ShablonPageModel()
+    {
+        AddCommand = new Command(async () => await Shell.Current.GoToAsync("add"));
+    }
 }
