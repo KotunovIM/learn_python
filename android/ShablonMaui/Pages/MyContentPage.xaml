@@ -6,9 +6,59 @@
     <Grid>
        
             <ScrollView>
-                <VerticalStackLayout Padding="20" Spacing="10">
-                    <Label x:Name="NameLabel" FontSize="18" />
-                    <Label x:Name="AgeLabel" />
+                <VerticalStackLayout Padding="20" Spacing="30">
+                    
+                <Grid ColumnDefinitions="*">
+                    <!-- Рамка -->
+                        <Border   Stroke="{AppThemeBinding Light=#2A2A2A, Dark=#CCCCCC}"
+                                    StrokeThickness="1"
+                                    BackgroundColor="Transparent"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="12,8,12,4"
+                                    HorizontalOptions="Fill"
+                                    >
+                        <Entry  x:Name="NameLabel" FontSize="18" BackgroundColor="Transparent" HorizontalOptions="Fill" />
+                        </Border>
+                    <Label Text="Шаблон"
+                        FontSize="18"
+                        TextColor= "{AppThemeBinding Light=#2A2A2A, Dark =  White}"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2A2A}"
+                        Padding="4,0"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Start"
+                        Margin="12,-12,0,0" />
+                    </Grid>
+
+
+                <Grid ColumnDefinitions="*" >
+                    <!-- Рамка -->
+                    <Border   Stroke="{AppThemeBinding Light=#2A2A2A, Dark=#CCCCCC}"
+                    StrokeThickness="1"
+                    BackgroundColor="Transparent"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="12,8,12,4"
+                    HorizontalOptions="Fill"
+                            >
+                        <Entry  x:Name="AgeLabel" FontSize="18" BackgroundColor="Transparent" HorizontalOptions="Fill" />
+                    </Border>
+                    
+                    <Label Text="Описание"
+                        FontSize="18"
+                        TextColor= "{AppThemeBinding Light=#2A2A2A, Dark =  White}"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#2A2A2A}"
+                        Padding="4,0"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Start"
+                        Margin="12,-12,0,0" />
+                </Grid>
+                    
+                <Border Stroke="#CCCCCC"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 8"
+                Padding="12,8,12,4"
+                Margin="0,8,0,0">
+                    <Entry x:Name="DscLabel" Placeholder="Возраст" FontSize="18"/>
+                </Border>        
                         <!--Button Text="Закрыть?" Clicked="OnCloseClicked" /-->
                 </VerticalStackLayout>
             </ScrollView>
@@ -21,7 +71,7 @@
         Spacing="16"
         Margin="0,0,20,20">
 
-            <Button Text="−"
+            <Button Text="X"
                 FontSize="28"
                 FontAttributes="Bold"
                 TextColor="White"

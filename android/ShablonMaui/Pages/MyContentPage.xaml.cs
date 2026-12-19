@@ -9,8 +9,8 @@ public partial class MyContentPage : ContentPage
 		InitializeComponent();
 
         // Отображение данных
-        NameLabel.Text = item.Name;
-        AgeLabel.Text = $"Возраст: {item.Age}";
+        NameLabel.Text = item.Name.ToString();
+        AgeLabel.Text = $"{item.Age}";
 
     }
 
