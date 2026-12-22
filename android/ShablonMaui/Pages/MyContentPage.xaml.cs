@@ -1,4 +1,5 @@
 using ShablonMaui.Models;
+using ShablonMaui.PageModels;
 
 namespace ShablonMaui;
 
@@ -7,7 +8,7 @@ public partial class MyContentPage : ContentPage
 	public MyContentPage(ShablonItem item)
 	{
 		InitializeComponent();
-
+        BindingContext = new ShablonPageModel(); // ← обязательно
         // Отображение данных
         NameLabel.Text = item.Name.ToString();
         AgeLabel.Text = $"{item.Age}";

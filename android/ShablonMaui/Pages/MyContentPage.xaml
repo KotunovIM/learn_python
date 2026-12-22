@@ -2,6 +2,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ShablonMaui.MyContentPage"
              Title="Shablon"
+             xmlns:vm="clr-namespace:ShablonMaui.Models"
+             xmlns:vm1="clr-namespace:ShablonMaui.PageModels"
+             x:DataType="vm1:ShablonPageModel"
              >
     <Grid>
        
@@ -51,17 +54,38 @@
                         VerticalOptions="Start"
                         Margin="12,-12,0,0" />
                 </Grid>
-                    
-                <Border Stroke="#CCCCCC"
-                StrokeThickness="1"
-                StrokeShape="RoundRectangle 8"
-                Padding="12,8,12,4"
-                Margin="0,8,0,0">
-                    <Entry x:Name="DscLabel" Placeholder="Возраст" FontSize="18"/>
-                </Border>        
-                        <!--Button Text="Закрыть?" Clicked="OnCloseClicked" /-->
-                </VerticalStackLayout>
+                <Grid>
+                    <!-- ===== НИЗ: вертикальный список ===== -->
+                    <Label Grid.Row="0" Text="Действия" FontAttributes="Bold"
+                    FontSize="16" Margin="16,12,16,0" />
+
+                 <CollectionView Grid.Row="1"
+                 ItemsSource="{Binding ShablonActionItem}"
+                 Margin="0,40,0,0">
+                        <!-- ItemsLayout можно не задавать: по умолчанию вертикальный -->
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ShablonActionItem">
+
+                                <HorizontalStackLayout Spacing="8" Margin="28,0,0,0" >
+                                   <CheckBox x:Name="AgreeCheckBox"
+                                          IsChecked="true"
+                                          Color = "{AppThemeBinding Light=#2A2A2A, Dark =  White}"
+                                          SemanticProperties.Description="Согласие с условиями"
+                                    />
+                                    <Label Text="{Binding ActionName}" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+
+ 
+                <Button Text="Закрыть?" Clicked="OnCloseClicked" />
+            </VerticalStackLayout>
             </ScrollView>
+        
+ 
 
 
         <!-- Контейнер плавающих кнопок -->

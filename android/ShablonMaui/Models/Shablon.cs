@@ -7,10 +7,10 @@ public class Shablon
     public DateTime TemplateDate { get; set; }
 }
 
-public class ActionItem
+public class ShablonActionItem
 {
     public int Id { get; set; }
-    public string Name { get; set; } = "";
+    public string ActionName { get; set; } = "";
     public string? Description { get; set; }
 }
 
@@ -22,4 +22,5 @@ public class ShablonArchive
     public string ActionName { get; set; } = "";
     public DateTime TemplateDate { get; set; }
     public DateTime SelectedAt { get; set; }
+
 }

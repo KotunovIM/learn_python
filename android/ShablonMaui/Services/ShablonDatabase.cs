@@ -105,10 +105,10 @@ public class ShablonDatabase
             name, description);
     }
 
-    public async Task<List<ActionItem>> GetActionsAsync()
+    public async Task<List<ShablonActionItem>> GetActionsAsync()
     {
         await InitAsync();
-        return await _db!.QueryAsync<ActionItem>(
+        return await _db!.QueryAsync<ShablonActionItem>(
             "SELECT * FROM ActionItem ORDER BY Name;");
     }
 
@@ -122,10 +122,10 @@ public class ShablonDatabase
             shablonId, actionItemId, sortOrder);
     }
 
-    public async Task<List<ActionItem>> GetActionsForShablonAsync(int shablonId)
+    public async Task<List<ShablonActionItem>> GetActionsForShablonAsync(int shablonId)
     {
         await InitAsync();
-        return await _db!.QueryAsync<ActionItem>(@"
+        return await _db!.QueryAsync<ShablonActionItem>(@"
             SELECT a.*
             FROM ActionItem a
             JOIN ShablonActionLink l ON l.ActionItemId = a.Id
@@ -228,10 +228,10 @@ public class ShablonDatabase
     }
 
     /// <summary>Действия, ещё НЕ привязанные к указанному шаблону</summary>
-    public async Task<List<ActionItem>> GetUnlinkedActionsAsync(int shablonId)
+    public async Task<List<ShablonActionItem>> GetUnlinkedActionsAsync(int shablonId)
     {
         await InitAsync();
-        return await _db!.QueryAsync<ActionItem>(@"
+        return await _db!.QueryAsync<ShablonActionItem>(@"
         SELECT a.*
         FROM ActionItem a
         WHERE a.Id NOT IN (
@@ -241,10 +241,10 @@ public class ShablonDatabase
     }
 
     /// <summary>Поиск действий по подстроке имени</summary>
-    public async Task<List<ActionItem>> SearchActionsAsync(string term)
+    public async Task<List<ShablonActionItem>> SearchActionsAsync(string term)
     {
         await InitAsync();
-        return await _db!.QueryAsync<ActionItem>(
+        return await _db!.QueryAsync<ShablonActionItem>(
             "SELECT * FROM ActionItem WHERE Name LIKE ? ORDER BY Name;",
             $"%{term}%");
     }
