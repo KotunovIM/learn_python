@@ -7,14 +7,17 @@ namespace ShablonMaui.PageModels;
 
 public class ShablonPageModel
 {
-    public ObservableCollection<ShablonItem> Shablons { get; } = new()
+    public ObservableCollection<ShablonItem> Shablons { get; } = AppConfig.TestShablons;
+    public ObservableCollection<ShablonItem> Shablons1 { get; } = new()
     {
         new ShablonItem { Name = "+ Добавить", Age = 30 },
         new ShablonItem { Name = "Alice", Age = 30 },
         new ShablonItem { Name = "Bob",   Age = 25 },
         new ShablonItem { Name = "Carol", Age = 41 }
     };
-    public ObservableCollection<ShablonActionItem> ShablonActionItem { get; } = new()
+
+    public ObservableCollection<ShablonActionItem> ShablonActionItem { get; } = AppConfig.TestShablonActionItem;
+    public ObservableCollection<ShablonActionItem> ShablonActionItem1 { get; } = new()
     {
         new ShablonActionItem { ActionName = "+ Добавить", Id = 30 },
         new ShablonActionItem { ActionName = "Закрыть окно на кухне", Id = 30 },
@@ -26,7 +29,7 @@ public class ShablonPageModel
         new ShablonActionItem { ActionName = "Проверить дверь", Id = 41 }
     };
 
-    public ObservableCollection<ShablonArchive> ShablonsArchive { get; } = AppConfig.TestShablon;//GetShablons(); //CreateShablons();
+    public ObservableCollection<ShablonArchive> ShablonsArchive { get; } = AppConfig.TestShablonArhive;//GetShablons(); //CreateShablons();
     private static readonly Dictionary<string, DateTime> Source = new()
            {
             { "Закрыть окно на кухне",          DateTime.Now },
