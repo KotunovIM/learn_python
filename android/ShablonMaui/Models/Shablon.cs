@@ -22,5 +22,6 @@ public class ShablonArchive
     public string ActionName { get; set; } = "";
     public DateTime TemplateDate { get; set; }
     public DateTime SelectedAt { get; set; }
-
+    public string? SelectedAtDay => SelectedAt.ToString("dd.MM.yyyy");
+    public string? SelectedAtTime => SelectedAt.ToString("HH:mm:ss");
 }

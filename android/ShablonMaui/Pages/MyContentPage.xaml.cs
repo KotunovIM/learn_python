@@ -30,4 +30,6 @@ public partial class MyContentPage : ContentPage
         // Закрыть модальную страницу
         await Navigation.PopModalAsync();
     }
+    private async void MoreButtonClick(object sender, EventArgs e)
+    { }
 }
