@@ -1,6 +1,7 @@
 # Build outputs
 bin/
 obj/
+.gitignore
 
 # User-specific files
 .vs/
