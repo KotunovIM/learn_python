@@ -11,21 +11,21 @@ namespace ShablonMaui.Config
     public static class AppConfig
     {
         public static bool UseDatabase = false;   // true — из БД, false — из массива
-        public static ObservableCollection<ShablonItem> TestShablons { get; } = new()
+        public static ObservableCollection<ShablonItem> TestShablons { get; set; } = new()
         {
             new ShablonItem { Name = "+ Добавить", Age = 30 },
             new ShablonItem { Name = "Alice", Age = 30 },
             new ShablonItem { Name = "Bob",   Age = 25 },
             new ShablonItem { Name = "Carol", Age = 41 }
         };
-        public static ObservableCollection<ShablonArchive> TestShablonArhive = new()
+        public static ObservableCollection<ShablonArchive> TestShablonArhive { get; set; } = new()
         {
             new ShablonArchive { ActionName = "Закрыть окно на кухне",          SelectedAt = DateTime.Now },
             new ShablonArchive { ActionName = "Закрыть краны",                  SelectedAt = DateTime.Now },
             new ShablonArchive { ActionName = "Проверить дверцу холодильника",  SelectedAt = DateTime.Now },
             new ShablonArchive { ActionName = "Выключить газ",                  SelectedAt = DateTime.Now }
         };
-        public static ObservableCollection<ShablonActionItem> TestShablonActionItem { get; } = new()
+        public static ObservableCollection<ShablonActionItem> TestShablonActionItem { get; set; } = new()
         {
             new ShablonActionItem { ActionName = "+ Добавить", Id = 30 },
             new ShablonActionItem { ActionName = "Закрыть окно на кухне", Id = 30 },

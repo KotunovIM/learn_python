@@ -1,5 +1,6 @@
 using ShablonMaui.Models;
 using ShablonMaui.PageModels;
+using System.Collections.ObjectModel;
 
 namespace ShablonMaui;
 
@@ -9,6 +10,8 @@ public partial class MyContentPage : ContentPage
 	{
 		InitializeComponent();
         BindingContext = new ShablonPageModel(); // ← обязательно
+       
+        // ShablonPageModel.LoadShablons(); // подумать как
         // Отображение данных
         NameLabel.Text = item.Name.ToString();
         AgeLabel.Text = $"{item.Age}";
