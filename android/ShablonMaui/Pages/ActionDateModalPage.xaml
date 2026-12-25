@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShablonMaui.Pages.ActionDateModalPage"
+             Title="Создать">
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <Label Text="Действие" FontAttributes="Bold" />
+                <Entry x:Name="ActionEntry" Placeholder="Введите действие" />
+
+                <Label Text="Дата" FontAttributes="Bold" />
+                <DatePicker x:Name="ActionDatePicker" Format="yyyy-MM-dd" />
+
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="End">
+
+                    <Button Text="Подтвердить" >
+                                <Button.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnConfirmClicked"
+                                                CommandParameter="{Binding .}" />
+                                </Button.GestureRecognizers>
+                            </Button>
+                    <Button Text="Удалить" Clicked="OnDeleteClicked" />
+                    <Button Text="Отмена"  Clicked="OnCancelClicked" />
+
+
+        </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+</ContentPage>

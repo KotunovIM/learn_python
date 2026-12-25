@@ -40,8 +40,7 @@
                     BackgroundColor="Transparent"
                     StrokeShape="RoundRectangle 8"
                     Padding="12,8,12,4"
-                    HorizontalOptions="Fill"
-                            >
+                    HorizontalOptions="Fill">
                         <Entry  x:Name="AgeLabel" FontSize="18" BackgroundColor="Transparent" HorizontalOptions="Fill" />
                     </Border>
                     
@@ -54,8 +53,10 @@
                         VerticalOptions="Start"
                         Margin="12,-12,0,0" />
                 </Grid>
+
+                <!-- ===== НИЗ: вертикальный список ===== -->
                 <Grid>
-                    <!-- ===== НИЗ: вертикальный список ===== -->
+                   
                     <Label Grid.Row="0" Text="Действия" FontAttributes="Bold"
                     FontSize="16" Margin="16,12,16,0" />
 
@@ -72,14 +73,18 @@
                                               IsChecked="true"
                                               Color = "{AppThemeBinding Light=#2A2A2A, Dark =  White}"
                                               SemanticProperties.Description="Согласие с условиями"
-                                        />
-                                        <Label Text="{Binding ActionName}" 
-                                               Grid.Column="1" 
-                                               VerticalOptions="Center" />
-                                        <Button Text="⋮" 
+                                              CheckedChanged="AgreeCheckBox_CheckedChanged"/>
+                                            <Label Text="{Binding ActionName}" 
+                                               Grid.Column="1" >
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="MoreButtonClick"
+                                                                     CommandParameter="{Binding .}" />
+                                            </Label.GestureRecognizers>
+                                        </Label>
+
+                                    <Button Text="⋮" 
                                                 BackgroundColor="{AppThemeBinding Light=#3A3A3A, Dark=#2A2A2A}"
-                                               
-                                                Clicked="MoreButtonClick" 
+                                                Clicked="MoreButtonClick1" 
                                                 Grid.Column="2" 
                                                 VerticalOptions="Center" />
                                 <!--/HorizontalStackLayout-->

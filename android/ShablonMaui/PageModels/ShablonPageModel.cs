@@ -7,25 +7,28 @@ namespace ShablonMaui.PageModels;
 
 public class ShablonPageModel
 {
-    public ObservableCollection<ShablonItem> Shablons { get; set; } = AppConfig.TestShablons;
+    public ObservableCollection<ShablonItem> Shablons { get; set; }                 = AppConfig.TestShablons;
 
-    public ObservableCollection<ShablonActionItem> ShablonActionItem { get; set; } = AppConfig.TestShablonActionItem;
+    public ObservableCollection<ShablonActionItem> ShablonActionItem { get; set; }  = AppConfig.TestShablonActionItem;
  
-    public ObservableCollection<ShablonArchive> ShablonsArchive { get; set; } = AppConfig.TestShablonArhive;//GetShablons(); //CreateShablons();
+    public ObservableCollection<ShablonArchive> ShablonsArchive { get; 
+                                                                  set; 
+                                                                  }       = AppConfig.TestShablonArhive;//GetShablons(); //CreateShablons();
 
+    
     public void LoadShablons() // Подумай как вставить
     {
         ShablonsArchive.Clear();
         foreach (var item in GetShablons())
             ShablonsArchive.Add(item);
 
-        ShablonsArchive.Clear(); // Заменить
-        foreach (var item in GetShablons())
-            ShablonsArchive.Add(item);
+        //ShablonsArchive.Clear(); // Заменить
+        //foreach (var item in GetShablons())
+        //    ShablonsArchive.Add(item);
 
-        ShablonsArchive.Clear(); // Заменить
-        foreach (var item in GetShablons())
-            ShablonsArchive.Add(item);
+        //ShablonsArchive.Clear(); // Заменить
+        //foreach (var item in GetShablons())
+        //    ShablonsArchive.Add(item);
     }
     private ObservableCollection<ShablonArchive> GetShablonsFromArray() // Убрать static
     {
@@ -49,7 +52,8 @@ public class ShablonPageModel
 
     public ShablonPageModel()
     {
-       // LoadShablons();
+        
         AddCommand = new Command(async () => await Shell.Current.GoToAsync("add"));
+       // LoadShablons();
     }
 }
